@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TL Tahvil — Getiri Eğrisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">₺</span>
+          <div>
+            <h1>TL Tahvil</h1>
+            <p class="logo-sub">Getiri Eğrisi Analizi</p>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="tlref-badge" class="tlref-badge">
+          <span class="tlref-badge-label">TLREF</span>
+          <span id="tlref-rate" class="tlref-badge-rate">—</span>
+          <span id="tlref-compound" class="tlref-badge-sub">—</span>
+        </div>
+        <div id="last-updated" class="last-updated">—</div>
+        <button id="refresh-btn" class="refresh-btn" onclick="loadData()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+          Yenile
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- Status bar -->
+      <div id="status-bar" class="status-bar hidden">
+        <span id="status-icon" class="status-icon"></span>
+        <span id="status-msg"></span>
+      </div>
+
+      <!-- Chart -->
+      <section class="chart-section">
+        <div class="chart-header">
+          <div>
+            <h2>TL Getiri Eğrisi</h2>
+            <p class="chart-subtitle">Bileşik Faiz (Sıfır Kupon &amp; K Tahvil)</p>
+          </div>
+          <div class="chart-legend" id="chart-legend"></div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="yield-curve-chart"></canvas>
+          <div id="chart-overlay" class="chart-overlay">
+            <div class="spinner"></div>
+            <p>Veri yükleniyor…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bond detail table -->
+      <section class="table-section">
+        <h3>Tahvil Detayları</h3>
+        <div class="table-wrapper">
+          <table id="bond-table">
+            <thead>
+              <tr>
+                <th>Seri</th>
+                <th>Vade Tarihi</th>
+                <th>Kalan Süre</th>
+                <th>Fiyat</th>
+                <th>Bileşik Faiz</th>
+                <th>Spread (Bileşik−TLREF)</th>
+              </tr>
+            </thead>
+            <tbody id="bond-table-body">
+              <tr><td colspan="6" class="loading-row">Yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      Kaynak: Osmanlı Yatırım / YatırımDirekt &nbsp;·&nbsp; Hesaplamalar tahmini niteliktedir.
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

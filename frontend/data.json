@@ -1,0 +1,369 @@
+{
+  "as_of_date": "29.04.2026",
+  "tlref_rate": 41.6409,
+  "tlref_compound": 51.6146,
+  "bonds": [
+    {
+      "series_code": "TRB170626T13",
+      "maturity_date": "16.06.2026",
+      "maturity_years": 0.1315,
+      "price": 95.552,
+      "compound_yield": 41.3383,
+      "color": "#F59E0B",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT120826T16",
+      "maturity_date": "11.08.2026",
+      "maturity_years": 0.2849,
+      "price": 106.9393,
+      "compound_yield": 41.2595,
+      "color": "#F59E0B",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT060127T10",
+      "maturity_date": "05.01.2027",
+      "maturity_years": 0.6877,
+      "price": 79.196,
+      "compound_yield": 40.3796,
+      "color": "#F59E0B",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT100227T13",
+      "maturity_date": "09.02.2027",
+      "maturity_years": 0.7836,
+      "price": 102.3857,
+      "compound_yield": 43.27,
+      "color": "#F59E0B",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRB170327T15",
+      "maturity_date": "16.03.2027",
+      "maturity_years": 0.8795,
+      "price": 74.315,
+      "compound_yield": 40.1507,
+      "color": "#F59E0B",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT050527T33",
+      "maturity_date": "04.05.2027",
+      "maturity_years": 1.0137,
+      "price": 121.4742,
+      "compound_yield": 42.5734,
+      "color": "#10B981",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT140727T14",
+      "maturity_date": "13.07.2027",
+      "maturity_years": 1.2055,
+      "price": 109.9693,
+      "compound_yield": 42.2702,
+      "color": "#10B981",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRD080927T34",
+      "maturity_date": "07.09.2027",
+      "maturity_years": 1.3589,
+      "price": 106.9879,
+      "compound_yield": 42.6848,
+      "color": "#10B981",
+      "bond_type": "fixed",
+      "is_katilim": true
+    },
+    {
+      "series_code": "TRD061027T33",
+      "maturity_date": "05.10.2027",
+      "maturity_years": 1.4356,
+      "price": 103.5043,
+      "compound_yield": 42.2513,
+      "color": "#10B981",
+      "bond_type": "fixed",
+      "is_katilim": true
+    },
+    {
+      "series_code": "TRT131027T36",
+      "maturity_date": "12.10.2027",
+      "maturity_years": 1.4548,
+      "price": 99.8907,
+      "compound_yield": 41.8727,
+      "color": "#10B981",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT150328T24",
+      "maturity_date": "14.03.2028",
+      "maturity_years": 1.8767,
+      "price": 102.6473,
+      "compound_yield": 41.5142,
+      "color": "#10B981",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT081128T15",
+      "maturity_date": "07.11.2028",
+      "maturity_years": 2.5288,
+      "price": 105.28,
+      "compound_yield": 40.2807,
+      "color": "#6366F1",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT120929T12",
+      "maturity_date": "11.09.2029",
+      "maturity_years": 3.3726,
+      "price": 91.494,
+      "compound_yield": 39.6562,
+      "color": "#3B82F6",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT100730T13",
+      "maturity_date": "09.07.2030",
+      "maturity_years": 4.1973,
+      "price": 106.7802,
+      "compound_yield": 38.5726,
+      "color": "#3B82F6",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT160431T35",
+      "maturity_date": "15.04.2031",
+      "maturity_years": 4.9644,
+      "price": 97.981,
+      "compound_yield": 37.3918,
+      "color": "#3B82F6",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT130733T17",
+      "maturity_date": "12.07.2033",
+      "maturity_years": 7.2082,
+      "price": 64.8412,
+      "compound_yield": 34.9703,
+      "color": "#8B5CF6",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRD070933T11",
+      "maturity_date": "06.09.2033",
+      "maturity_years": 7.3616,
+      "price": 100.6163,
+      "compound_yield": 28.9733,
+      "color": "#8B5CF6",
+      "bond_type": "fixed",
+      "is_katilim": true
+    },
+    {
+      "series_code": "TRT051033T12",
+      "maturity_date": "04.10.2033",
+      "maturity_years": 7.4384,
+      "price": 84.0797,
+      "compound_yield": 34.9405,
+      "color": "#8B5CF6",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT270934T18",
+      "maturity_date": "26.09.2034",
+      "maturity_years": 8.4164,
+      "price": 88.0242,
+      "compound_yield": 35.1105,
+      "color": "#8B5CF6",
+      "bond_type": "fixed",
+      "is_katilim": false
+    },
+    {
+      "series_code": "TRT050935T13",
+      "maturity_date": "04.09.2035",
+      "maturity_years": 9.3562,
+      "price": 98.001,
+      "compound_yield": 34.4205,
+      "color": "#8B5CF6",
+      "bond_type": "fixed",
+      "is_katilim": false
+    }
+  ],
+  "yield_curve_points": [
+    {
+      "maturity_years": 0.1315,
+      "zero_rate": 41.3383,
+      "color": "#F59E0B",
+      "series_code": "TRB170626T13",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 0.2849,
+      "zero_rate": 41.2595,
+      "color": "#F59E0B",
+      "series_code": "TRT120826T16",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 0.6877,
+      "zero_rate": 40.3796,
+      "color": "#F59E0B",
+      "series_code": "TRT060127T10",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 0.7836,
+      "zero_rate": 43.27,
+      "color": "#F59E0B",
+      "series_code": "TRT100227T13",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 0.8795,
+      "zero_rate": 40.1507,
+      "color": "#F59E0B",
+      "series_code": "TRB170327T15",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 1.0137,
+      "zero_rate": 42.5734,
+      "color": "#10B981",
+      "series_code": "TRT050527T33",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 1.2055,
+      "zero_rate": 42.2702,
+      "color": "#10B981",
+      "series_code": "TRT140727T14",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 1.3589,
+      "zero_rate": 42.6848,
+      "color": "#10B981",
+      "series_code": "TRD080927T34",
+      "type": "anchor",
+      "is_katilim": true
+    },
+    {
+      "maturity_years": 1.4356,
+      "zero_rate": 42.2513,
+      "color": "#10B981",
+      "series_code": "TRD061027T33",
+      "type": "anchor",
+      "is_katilim": true
+    },
+    {
+      "maturity_years": 1.4548,
+      "zero_rate": 41.8727,
+      "color": "#10B981",
+      "series_code": "TRT131027T36",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 1.8767,
+      "zero_rate": 41.5142,
+      "color": "#10B981",
+      "series_code": "TRT150328T24",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 2.5288,
+      "zero_rate": 40.2807,
+      "color": "#6366F1",
+      "series_code": "TRT081128T15",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 3.3726,
+      "zero_rate": 39.6562,
+      "color": "#3B82F6",
+      "series_code": "TRT120929T12",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 4.1973,
+      "zero_rate": 38.5726,
+      "color": "#3B82F6",
+      "series_code": "TRT100730T13",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 4.9644,
+      "zero_rate": 37.3918,
+      "color": "#3B82F6",
+      "series_code": "TRT160431T35",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 7.2082,
+      "zero_rate": 34.9703,
+      "color": "#8B5CF6",
+      "series_code": "TRT130733T17",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 7.3616,
+      "zero_rate": 28.9733,
+      "color": "#8B5CF6",
+      "series_code": "TRD070933T11",
+      "type": "anchor",
+      "is_katilim": true
+    },
+    {
+      "maturity_years": 7.4384,
+      "zero_rate": 34.9405,
+      "color": "#8B5CF6",
+      "series_code": "TRT051033T12",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 8.4164,
+      "zero_rate": 35.1105,
+      "color": "#8B5CF6",
+      "series_code": "TRT270934T18",
+      "type": "anchor",
+      "is_katilim": false
+    },
+    {
+      "maturity_years": 9.3562,
+      "zero_rate": 34.4205,
+      "color": "#8B5CF6",
+      "series_code": "TRT050935T13",
+      "type": "anchor",
+      "is_katilim": false
+    }
+  ]
+}
