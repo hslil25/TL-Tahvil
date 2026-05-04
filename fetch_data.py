@@ -6,9 +6,11 @@ and writes frontend/data.json for the yield-curve frontend.
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 import requests
+
+TR_TZ = timezone(timedelta(hours=3))  # Istanbul, no DST
 
 BASE = "https://api.rasyonet.com/service-yatirimdirekt-home"
 HEADERS = {
@@ -91,9 +93,9 @@ def fetch_tlref():
 def build_output(bond_data, tlref_simple, tlref_compound):
     raw_date = bond_data.get("Date", "")
     try:
-        as_of = _parse_iso(raw_date).strftime("%d.%m.%Y")
+        as_of = _parse_iso(raw_date).astimezone(TR_TZ).strftime("%d.%m.%Y")
     except Exception:
-        as_of = datetime.now(timezone.utc).strftime("%d.%m.%Y")
+        as_of = datetime.now(TR_TZ).strftime("%d.%m.%Y")
 
     bonds = []
     yield_curve_points = []

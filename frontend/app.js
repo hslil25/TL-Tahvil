@@ -23,6 +23,36 @@ function stripTp(code) {
   return code ? code.replace(/^TP\./, '') : code;
 }
 
+// ── Date helpers — no Date objects, no timezone shift ──────────────────────
+
+function parseIsoDate(str) {
+  if (!str) return null;
+  const [y, m, d] = str.split('-').map(Number);
+  return { y, m, d };
+}
+
+function fmtDate(str) {
+  // "YYYY-MM-DD" → "DD.MM.YYYY"  (no Date object = no UTC→local shift)
+  const p = parseIsoDate(str);
+  if (!p) return str ?? '—';
+  return `${String(p.d).padStart(2,'0')}.${String(p.m).padStart(2,'0')}.${p.y}`;
+}
+
+function toJulian({ y, m, d }) {
+  const a = Math.floor((14 - m) / 12);
+  const y2 = y + 4800 - a;
+  const m2 = m + 12 * a - 3;
+  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+}
+
+function daysBetween(isoA, isoB) {
+  // Returns isoB - isoA in days, purely arithmetic
+  const a = parseIsoDate(isoA);
+  const b = parseIsoDate(isoB);
+  if (!a || !b) return null;
+  return toJulian(b) - toJulian(a);
+}
+
 // ── Status bar ─────────────────────────────────────────────────────────────
 
 function showStatus(msg, isError = false) {
@@ -35,15 +65,6 @@ function showStatus(msg, isError = false) {
 
 function hideStatus() {
   document.getElementById('status-bar').classList.add('hidden');
-}
-
-// ── TLREF badge ────────────────────────────────────────────────────────────
-
-function renderCards(data) {
-  const tlrefEl = document.getElementById('tlref-rate');
-  if (tlrefEl) tlrefEl.textContent = data.tlref_compound != null ? fmt(data.tlref_compound) + '%' : '—';
-  const tlrefSub = document.getElementById('tlref-compound');
-  if (tlrefSub) tlrefSub.textContent = data.tlref_rate != null ? `Basit: ${fmt(data.tlref_rate)}%` : '—';
 }
 
 // ── Sort state ─────────────────────────────────────────────────────────────
@@ -69,18 +90,17 @@ function applySort(arr, col, asc) {
 
 function renderTable(data) {
   const cols = [
-    { label: 'Seri',                     key: 'series_code' },
-    { label: 'Vade Tarihi',              key: 'maturity_date' },
-    { label: 'Kalan Süre',               key: 'maturity_years' },
-    { label: 'Fiyat',                    key: 'price' },
-    { label: 'Bileşik Faiz',             key: 'compound_yield' },
-    { label: 'Spread (Bileşik−TLREF)',   key: '_spread' },
+    { label: 'Seri',         key: 'series_code' },
+    { label: 'Vade Tarihi',  key: 'maturity_date' },
+    { label: 'Kalan Süre',   key: 'maturity_years' },
+    { label: 'Fiyat',        key: 'price' },
+    { label: 'Bileşik Faiz', key: 'compound_yield' },
   ];
 
   const thead = document.querySelector('#bond-table thead tr');
   if (thead) {
     thead.innerHTML = cols.map(c => `
-      <th class="sortable" data-table="bond" data-col="${c.key}">
+      <th class="sortable" data-col="${c.key}">
         ${c.label} ${getSortIcon('bond', c.key)}
       </th>`).join('');
     thead.querySelectorAll('th.sortable').forEach(th => {
@@ -96,40 +116,10 @@ function renderTable(data) {
   const tbody = document.getElementById('bond-table-body');
   tbody.innerHTML = '';
 
-  if (data.tlref_rate != null) {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#94A3B8"></span>
-          <span class="series-cell">BISTTLREF.ORAN</span>
-        </div>
-      </td>
-      <td>Gecelik</td>
-      <td>1 gün</td>
-      <td class="value-cell">—</td>
-      <td class="yield-cell">${fmt(data.tlref_compound, 2, '%')}</td>
-      <td>—</td>
-    `;
-    tbody.appendChild(tr);
-  }
-
-  const bondsWithSpread = data.bonds.map(b => ({
-    ...b,
-    _spread: (b.compound_yield != null && data.tlref_compound != null)
-      ? b.compound_yield - data.tlref_compound : null,
-  }));
-
   const s = sortState['bond'];
-  const sorted = s ? applySort(bondsWithSpread, s.col, s.asc) : bondsWithSpread;
+  const sorted = s ? applySort(data.bonds, s.col, s.asc) : data.bonds;
 
   sorted.forEach(bond => {
-    const spread = bond._spread;
-    const spreadClass = spread == null ? '' : spread > 0 ? 'spread-pos' : 'spread-neg';
-    const spreadStr = spread != null
-      ? `<span class="${spreadClass}">${spread > 0 ? '+' : ''}${spread.toFixed(2)}%</span>`
-      : '—';
-
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>
@@ -137,14 +127,12 @@ function renderTable(data) {
           <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${bond.color}"></span>
           <span class="series-cell">${stripTp(bond.series_code)}</span>
           ${bond.bond_type === 'floating' ? '<span class="k-badge">K</span>' : ''}
-          ${bond.is_katilim ? '<span class="katilim-badge">Katılım</span>' : ''}
         </div>
       </td>
-      <td>${bond.maturity_date}</td>
+      <td>${fmtDate(bond.maturity_date)}</td>
       <td>${monthsLabel(bond.maturity_years)}</td>
       <td class="value-cell">${fmt(bond.price)}</td>
       <td class="yield-cell">${fmt(bond.compound_yield, 2, '%')}</td>
-      <td>${spreadStr}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -157,10 +145,10 @@ function buildChartData(data) {
   if (!pts || pts.length === 0) return null;
 
   const sorted = [...pts].sort((a, b) => a.maturity_years - b.maturity_years);
-  const labels        = sorted.map(p => monthsLabel(p.maturity_years));
+  const labels         = sorted.map(p => monthsLabel(p.maturity_years));
   const compoundValues = sorted.map(p => p.zero_rate != null ? parseFloat(p.zero_rate.toFixed(2)) : null);
-  const pointColors   = sorted.map(p => p.color || '#94A3B8');
-  const pointSizes    = sorted.map(p => p.type === 'anchor' ? 6 : 4);
+  const pointColors    = sorted.map(p => p.color || '#94A3B8');
+  const pointSizes     = sorted.map(() => 4);
 
   return { labels, compoundValues, pointColors, pointSizes, sorted };
 }
@@ -184,23 +172,21 @@ function renderChart(data) {
     type: 'line',
     data: {
       labels: cd.labels,
-      datasets: [
-        {
-          label: 'Bileşik Faiz',
-          data: cd.compoundValues,
-          borderColor: '#6366F1',
-          backgroundColor: gradient,
-          fill: true,
-          tension: 0.2,
-          spanGaps: true,
-          pointBackgroundColor: cd.pointColors,
-          pointBorderColor: '#0B0F1A',
-          pointBorderWidth: 1.5,
-          pointRadius: cd.pointSizes,
-          pointHoverRadius: 7,
-          borderWidth: 2,
-        },
-      ],
+      datasets: [{
+        label: 'Bileşik Faiz',
+        data: cd.compoundValues,
+        borderColor: '#6366F1',
+        backgroundColor: gradient,
+        fill: true,
+        tension: 0.2,
+        spanGaps: true,
+        pointBackgroundColor: cd.pointColors,
+        pointBorderColor: '#0B0F1A',
+        pointBorderWidth: 1.5,
+        pointRadius: cd.pointSizes,
+        pointHoverRadius: 7,
+        borderWidth: 2,
+      }],
     },
     options: {
       responsive: true,
@@ -218,9 +204,8 @@ function renderChart(data) {
           callbacks: {
             title: (items) => {
               const pt = cd.sorted[items[0].dataIndex];
-              const isin = pt.series_code ? stripTp(pt.series_code) : 'TLREF';
-              const tag = pt.is_katilim ? '  · Katılım' : '';
-              return `${isin}  ·  ${monthsLabel(pt.maturity_years)}${tag}`;
+              const isin = pt.series_code ? stripTp(pt.series_code) : '';
+              return `${isin}  ·  ${monthsLabel(pt.maturity_years)}`;
             },
             label: (item) => `  Bileşik: ${item.formattedValue}%`,
           },
@@ -260,18 +245,15 @@ async function loadData() {
 
   try {
     const res = await fetch(`${API_URL}?t=${Date.now()}`);
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ detail: res.statusText }));
-      throw new Error(err.detail || `HTTP ${res.status}`);
-    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const data = await res.json();
 
+    // Display as_of_date as-is — never convert through Date object
     document.getElementById('last-updated').textContent = data.as_of_date
       ? `Son veri: ${data.as_of_date}`
-      : `Güncellendi: ${new Date().toLocaleTimeString('tr-TR')}`;
+      : '—';
 
-    renderCards(data);
     renderChart(data);
     renderTable(data);
 
