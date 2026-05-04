@@ -25,33 +25,22 @@ function stripTp(code) {
 
 // ── Date helpers — no Date objects, no timezone shift ──────────────────────
 
-function parseIsoDate(str) {
-  if (!str) return null;
-  const [y, m, d] = str.split('-').map(Number);
-  return { y, m, d };
-}
-
 function fmtDate(str) {
-  // "YYYY-MM-DD" → "DD.MM.YYYY"  (no Date object = no UTC→local shift)
-  const p = parseIsoDate(str);
-  if (!p) return str ?? '—';
-  return `${String(p.d).padStart(2,'0')}.${String(p.m).padStart(2,'0')}.${p.y}`;
+  if (!str || typeof str !== 'string') return '—';
+  // Already DD.MM.YYYY
+  if (/^\d{2}\.\d{2}\.\d{4}$/.test(str)) return str;
+  // YYYY-MM-DD → DD.MM.YYYY
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+    const [y, m, d] = str.split('-');
+    return `${d}.${m}.${y}`;
+  }
+  // DD-MM-YYYY → DD.MM.YYYY
+  if (/^\d{2}-\d{2}-\d{4}$/.test(str)) {
+    return str.replace(/-/g, '.');
+  }
+  return str;
 }
 
-function toJulian({ y, m, d }) {
-  const a = Math.floor((14 - m) / 12);
-  const y2 = y + 4800 - a;
-  const m2 = m + 12 * a - 3;
-  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
-}
-
-function daysBetween(isoA, isoB) {
-  // Returns isoB - isoA in days, purely arithmetic
-  const a = parseIsoDate(isoA);
-  const b = parseIsoDate(isoB);
-  if (!a || !b) return null;
-  return toJulian(b) - toJulian(a);
-}
 
 // ── Status bar ─────────────────────────────────────────────────────────────
 
